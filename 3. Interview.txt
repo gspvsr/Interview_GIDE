@@ -1,0 +1,293 @@
+Kuberntes:
+---------
+Kubernetes is an open-source platform that automates the deployment, scaling, and management of containerized applications. It orchestrates containers across a cluster of machines, ensuring that applications run smoothly by balancing the load, scaling up or down as needed, and recovering from failures. Kubernetes simplifies the management of large and complex applications and provides features such as self-healing and flexible storage options.
+
+
+Docker:
+------
+Docker is an open-source platform that enables the packaging of applications along with their dependencies into lightweight, portable containers. These containers run consistently across different environments, ensuring that the application behaves the same way in development, testing, and production. Docker achieves this by isolating the application and its dependencies from the underlying system, providing consistent and reproducible environments regardless of the host operating system.
+
+Best Security:
+-------------
+My top priority is strong security. I deploy infrastructure using Terraform and i will use advantage of serverless options like AWS Lambda. I enable AWS CloudTrail for thourough monitoring and never deploy servers in public subnets. Regular server backups are performed, and I ensure autoscaling to manage performance spikes efficiently . For high availability, I distribute servers across multiple Availability Zones (AZs).
+
+For strict traffic control, I use Security Groups and Network ACLs (NACLs), and I ensure secure internal connectivity by using VPC endpoints.
+
+To further, enhance security:
+
+I enforce the principle of least privilege with IAM roles and policies, encrypt data at rest and in transit using AWS KMS, and conduct regular security audits with AWS Inspector. I use AWS WAF and Shield for protection against web exploits and DDoS attacks, patch systems with AWS Systems Manager, and securely manage secrets with AWS Secrets Manager and Parameter Store."
+
+Kubernetes:
+1. Securing the API Server.
+2. Encrpting the ETCD
+3. Network Policies.
+4. RBAC
+5. Securing the Containers / Images.
+6. Monitoring.
+7. updating the clusters regularly.
+
+
+Error Budjet:
+------------
+In Site Reliability Engineering (SRE), an error budget is a key tool for balancing system reliability with new feature development. It defines the maximum allowable downtime or errors over a set period, based on the Service Level Objective (SLO). For example, if the SLO is 99.9% uptime, the error budget allows for 0.1% downtime.
+
+The error budget helps teams decide what to focus on. If the budget is used up fast due to system issues, the team will concentrate on fixing problems and improving reliability. If there’s still plenty of budget left, the team can focus on adding new features and make the application improvements. By keeping track of the error budget, SREs can balance maintaining high service quality with developing new features.
+
+
+SLI:
+-----
+A Service Level Indicator (SLI) is a specific metric used to measure the performance or reliability of a service. It provides quantitative data on aspects like uptime, response time, or error rate, helping track whether a service is meeting its defined targets (SLOs). For example, an SLI could measure "the percentage of successful requests over the period of one month.
+
+SLO:
+----
+A Service Level Objective (SLO) will target a service that aim to meet, usually based on performance metrics called Service Level Indicators (SLIs). SLOs set clear goals for things like reliability and availability. For example, an SLO defines a service should be up 99.9% of the time.
+
+
+
+
+
+“I ensure secure communication between EKS cluster components through encryption in transit, including mutual TLS (mTLS) handshakes for service-to-service communication using a service mesh like Istio or App Mesh.”
+
+
+https://www.youtube.com/watch?v=Wx1JWegsqYY
+
+https://www.youtube.com/watch?v=AHSHksfg1BE&t=7219s
+
+ (Dynatrace)
+
+
+Our applications are running as docker containers and orchestrated via kubernetes.
+
+Some of the common alerts we will be getting in our environment is related to the container cpu, container memory, heap memory, cpu throttling, service unavailable due to high number of reqeusts.
+========================================================
+
+HTTP Request:
+------------
+what is http and different types:
+
+
+The Http (Hyper Test TRansfer Protocol) is designed to enable communication between the client and servers. http works as request response portocol. there are 9 different types of methods. Get, put, post, delete, option, connect, trace, patch, head
+
+Latency
+Traffc
+Errors
+Stratuation
+
+
+Metrics: (What)
+Metrics are responsible for capturing the internal state of the system over time. They provide historical data on various events and performance indicators, allowing us to monitor system health and trends.
+
+Logging: (Why)
+Logging helps us understand why the system is in its current state. By recording different log levels—such as info, debug, error, and trace—we can pinpoint when events occurred and what caused them.
+
+Tracing: (How)
+Tracing allows us to identify which part of the application is causing issues. By analyzing log traces alongside metrics, we can effectively debug, troubleshoot, and resolve problems within the system.
+
+
+etcd is a distributed, reliable key-value store that is primarily used as the backbone of Kubernetes' control plane. It stores and manages all cluster state information, ensuring consistency, availability, and coordination among Kubernetes components.
+
+
+
+
+
+
+
+Open Telementry:
+
+"OpenTelemetry is an open-source observability platform that enables us to instrument our programs to collect telemetry data such as metrics, traces, and logs for analysis. More Importantly, it is vendor-agnositc, allow flexibility in backend choice.
+
+OpenTelemetry is used to collect, process, and export telemetry data, such as logs, metrics, and traces, from applications. this data will help us to monitor and observe the behavior and performance of the systems, particularly in microservices and distributed environments. 
+
+OpenTelemetry consists of three key components:
+
+SDK: This is integrated into application code to generate telemetry data (such as trace spans, metrics, and logs).
+
+Collector: A service that collects telemetry data from various sources, processes it (e.g., aggregation or filtering), and then exports it to monitoring and observability tools.
+
+Exporters: These send the collected data to external systems like Jaeger (for tracing), Prometheus (for metrics), or other observability backends.
+
+The benefit of OpenTelemetry is that it provides a standardized way to gather and send telemetry data, which makes it easier to switch between different monitoring systems without changing into instrumentation. It helps teams quickly detect performance bottlenecks, troubleshoot issues, and gain insights into application health across distributed services.
+
+****************************************
+The Google Golden Signals are four essential metrics that provide insight into the health and performance of a system.
+
+1. Latency: tells us how long requests take to complete, so we know if the system is responding quickly or slowing down.
+
+2. Traffic: measures how much load the system is handling, which helps understand demand and scale accordingly.
+
+3. Errors: track the number of failed requests or operations, giving an indication of system reliability and user impact.
+
+4. Saturation: shows how close system resources are to being fully utilized, which can predict impending issues due to capacity limits.
+
+Monitoring these signals helps teams quickly detect, triage, and fix issues before they significantly impact users.”
+**************************************************************************
+
+
+Monitoring & observability.
+--------------------------
+
+THRESHOLD=60
+
+disk_usage=$(df -h | grep -vE FileSystem | awk '{ print $1  $5 }' | while read as output
+do
+	usage=$($ouput | awk '{print $2}' | sed 's/%//'
+	value=$($output | awk 'print $1}
+------------------------------------
+
+1. We are migrating Maven to Gradile Build Tools.
+
+Our Manager wants report  which will have the branch name which will have no commits and name of the person who created branch.
+
+for thatway we implmented a shell script by using git hub api.
+
+The report is gentered by repot name, creaed by and branch doesnt have any commits which dosnt have commits last 2 months.
+
+---------------------------------------------
+Project Explanation:
+-------------------
+1. validate parameters 
+2. workspace clearning
+3. git checkout
+4. trivy filesystem Scan
+5. OWASP dependency checkout
+6. SonarQube code Qualty Analysis
+7. SonarQueb code Quality Gates
+8. exporting Evirontal variables
+9. backend env setup
+10. docker build images
+11. docker push to docker hub
+12. declarative post actions
+
+
+Redis:
+-------
+Redis is a key value pair storage service that allows us to get the data.
+
+Application:
+-----------
+1. ReactJs application
+2. MongoDB database
+
+Create (t2.large) EC2: (Master Machine)
+---------
+we will setup jenkins in that machine.
+
+
+after jenkins, we need do trivy setup
+
+owasp check dependecy check
+Sonar kube setup required.
+
+
+Docker we need to setup for pushing and image creating
+
+mail intigration setup also required.
+
+
+
+----------------
+EKS
+we will setup in particular region.
+we need to setup argocd
+
+---------------
+Helm for monitoring setup
+
+Helm is packagemanger, using helm i installing 
+
+bgzl kezy bboo xcwk - app password
+
+eksctl create nodegroup --cluster=wanderlust \
+                     --region=us-east-2 \
+                     --name=wanderlust \
+                     --node-type=t2.large \
+                     --nodes=2 \
+                     --nodes-min=2 \
+                     --nodes-max=2 \
+					 --spot \
+                     --node-volume-size=30 \
+                     --ssh-access \
+                     --ssh-public-key=devops 
+					 
+					 
+5 types of gateways:
+-------------------
+
+1. Internet Gateway.
+2. transit gateways
+3. vpc peering
+4. endpoints.
+5. 
+
+
+"Before designing a CI/CD pipeline, I gather requirements around the application stack, source control, build/test process, deployment strategy, environment structure, artifact storage, secrets management, and compliance needs. This ensures the pipeline is aligned with both technical and business goals."
+
+
+"In production, we typically define SLOs based on service tier and user impact. For a high-priority customer-facing app, realistic SLO targets might be:
+
+Availability: 99.99% monthly
+
+Error Rate: ≤ 0.4% (i.e., 99.6% success)
+
+Latency: 95% of requests complete in <300ms
+These are tracked using custom Prometheus exporters, with alerting thresholds tied to error budgets. We tune these over time based on usage patterns and incident retrospectives.**
+
+
+Kubernetes:
+Workflow Example:
+-----------------
+Kubernetes Deployment Flow (Corrected):
+
+1. The user runs:
+   kubectl create deployment nginx-deploy --image=nginx
+
+2. kubectl sends a REST API request to the Kubernetes API Server.
+
+3. The API Server authenticates and authorizes the request.
+
+4. The API Server creates a Deployment object and stores it in etcd.
+
+5. The Controller Manager, running a control loop, detects the new Deployment object by watching the API Server.
+
+6. The Controller Manager creates a ReplicaSet based on the Deployment and saves it to the API Server, which stores it in etcd.
+
+7. The ReplicaSet controller (also part of the Controller Manager) sees the new ReplicaSet and creates the required Pod objects. These Pods are stored in the API Server but initially have no node assigned.
+
+8. The Scheduler, running its own control loop, detects Pods with no spec.nodeName in the API Server and assigns them to appropriate nodes, updating the Pod objects with the selected node.
+
+9. The Kubelet, running on each node, watches the API Server for Pods assigned to its node. When it finds one, it instructs the container runtime to pull the nginx image and start the container.
+
+10. The Kubelet continuously updates Pod status back to the API Server, and the API Server stores the updated cluster state in etcd.
+
+
+
+AWS Cost-Optimizations:
+-------------------------
+1. Right-Sizing Resources
+2. Use Reserved & Savings Plans
+3. Auto Scaling & Elasticity
+4. Spot Instances
+5. Storage Optimization
+6. Optimize Networking Costs
+7. Monitor & Analyze Usage
+	AWS Cost Explorer → track and analyze spend patterns.
+	Set up budgets and alerts to prevent overspending.
+	Enable detailed billing & tags for chargeback and accountability.
+8. Serverless & Managed Services
+   Use AWS Lambda, Fargate, DynamoDB → pay only for actual usage.
+   Avoid running idle servers for intermittent workloads.
+   
+   
+1. Got it 👍 keep it simple. When your team leader asks you to build an EKS module, just ask these:
+
+	Cluster – What version, name, region, and VPC?
+
+	Networking – Which subnets? Private/public access?
+
+	Nodes – Instance types, number of nodes, scaling?
+
+	Access – Who should have access (IAM roles/users)?
+
+	Add-ons – Any required add-ons (EBS CSI, logging, monitoring)?
+
+	Security – KMS encryption, security groups, private only or public?

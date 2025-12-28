@@ -1,0 +1,820 @@
+General Notes;
+
+-  while working we no need to give english words permission only, not numbers
+- 
+Working at Production
+240 pods
+70 Workers nodes
+- Note: Linux is casesensitve.
+
+Linux Flavours:
+-------------
+1. Cenots
+2. Ubuntu
+3. Debean
+4. Susi_linux
+5. AWS_Linux
+6. Fidora
+
+etc...
+
+
+Linux Directory Structure
+
+/Root - as admin
+
+/home  - all users information.
+/lib - Systemlibrary files will be there.
+/bin - all commands information will store here, all binary files will store here. for users.
+/sbin - it is system related and admin can use it, sbin can give permissions. for admins
+/etc - security related files, sudoers files, confidential files will there.
+/opt - any external servers can be installed, as a good practice, not an compulsary installation.
+/proc - process related information will be there.
+/tmp - temporary files will be there, it will be moved to there.
+/src: Contains source code, typically for the Linux kernel and other software.
+/var : external user configuration
+
+command:
+------------
+command is nothing but instruction.
+
+1. uname - it is used to disply the system - i.e. output will come linux.
+
+2. man - manual pages, it will tell us how to use other command.
+
+3. whoami - it will tel us the status in the terminal by displaying username.
+
+4. pwd - print working directory.
+
+5. history - it will disploy the previous commands.
+
+6. history -d -3 "it will be deleted the fileno. 3, in history".
+
+7. sudo su - -- Normal User to Root user. (sudo command is very important) # symbol and $ for normal.
+
+8.  exit - root user to normal user.
+
+9. mkdir - make directory.
+
+10. ls - list the directory and files.
+
+11. -v : it will inform us the action done, for ex: mkdir -v kkfunda, it will inform us folder mkfuda created.
+
+12. mkdir "kk-funda" - it will be created in one directory.
+
+13. mkdir -p /kk-duda/gsp/usr - "-p" will tel us the create child folders directory.
+
+14. cd .. : one step back
+
+15. cd : we will go directly to home directory.
+
+16. cd - : recent ga performchesina actions ki shift avvataniki.
+
+17. touch : command is help us create empty file.
+
+18. vi : command is user to create file and editor modifications.
+
+19. cat : disply the inside the file.
+
+20. wq : save the data and quite.
+
+21. ls -l : it long listing.
+
+22. ls -la : it will list all the files, hidden files, hidden extensions
+
+23. ls -lh : human readable format.
+
+24. ls -lrth : it will disply the files with human reable format and time based.(long listing, reverorder, time - timebased, h-human 
+
+25. inode : i node is a data structure, i node files and dirctory information.
+
+26. ls -li : disply the inode commands.
+
+27. rmdir : remove directory only empty directory
+
+28. rm -rf "directory name" : remove with files in directory.
+
+Note : command not found will disply if command not available in Bin Dir. All the commands we are using are saved in BIN Folder.
+
+Note : if we not found any commnds an system, we need to install by sudo previlage.
+
+29. cat -n test.java : it will disply the line number.
+
+30. >test.java : remove the all data in file, but file will not be deleted.
+
+31. cat * : will disply the data in all files in that directory.
+
+32. tail : it will display the last 10 lines by default.
+
+33. tail -n 2: it will disply the only last 2 files.
+
+34. head : head is also same like tail.
+
+35. tail -n 3 toolts.txt -q all_error.txt : it will not disply brackets in two files.
+
+36. head -20 toolts.txt | tail -10 " it will disply the files between 10 and 20.
+
+37. grep - for searching the directory.
+
+38. grep -i : case insestive.
+
+39. grep -iE "brooklyn|test.java" all_error.txt
+
+40. -iE - Ignore and eighter.
+
+41. grep -inE "brooklyn|test.java" all_error.txt - it will disply the line number 
+
+42. grep -ic - total number of lines count.
+
+43. grep -il - the world matching the file will be displayed.
+
+	read -4
+	write - 2
+	execute - 1
+	
+	file base permission - 0666 - 0002 = 664
+	base permission for dir - 0777 -0022 = 755
+	file is alwasy smaller than folder.
+	
+	
+50. umask - default value is - 0022
+
+51. chmod -R 444 - for folders - -R should be recursive mode only.
+
+52. Chown - change owner - it always open with Root Userm CHOWN is only admin can excute.
+
+53. sudo chown *.java - all the files.
+
+54. Chgrp - change the group (by default group name is whell) by default grop /
+
+for examples, searching (cp *.java ansible / )
+
+ls -l ansible/
+
+in VIM editor - set nu - will give total numbers
+
+
+55. diff first file and send file
+
+56. CP is used to \ is like copy from here to another
+
+57. rm -f ansible / removing the fie.
+
+58. MV is cut and paste., renaming is also we used the command MV.
+
+Note : ASCI - americal stanard code information.
+
+59. file - command is used to what type of data inside that.
+
+60. ln - link.
+
+
+70. Soft link & Hard Link:
+		Hard Link:
+		----------
+		- ln gsp.txt gsp1.txt (for linking the hard lin)
+		- Note: The i node number is same in the hard link.
+		- if original file deleted still we can access normal file.
+		- Hard link can be created to files only, not for directories.
+		
+		Soft link:
+		-----------
+		- ln -s gsp.txt gsp1.txt (for linking the soft link).
+		- I node number is different.
+		- data cannot be accesse, once deleted the original file.
+		- soft link will be created for files and directories.
+		
+71. ls -li - to know inode number.
+
+72. echo : echo is the command it will help us the display the command.
+
+73. TAC : tac is reverse order for cat. 
+
+74. TR : translate command - lower case words needs to be converted to upper case. {tr [a-z][A-Z] vice-versa.
+
+75. VI and VIM :
+
+76. File - is command to know the file type.
+
+77. Tree - Command to display the all the files in folders.
+
+17.06.2024 :
+--------------
+78. find vs ls vs tree:
+	- ls will disply only current directory.
+	- tree will display the all folders and files in structured way, but uanble to trace eaisly.
+	- find will find the document where ever it is.
+
+78. find - current working directory (find . -type f -name gsp.txt)
+	find . type f "*.doc"00
+
+79. sed: - (Stream editor): 's/current/change' it will use mostly in Linux.
+							's/crrent/change/p' global.
+	===
+		
+80. who: - how many users are connted, it will show 
+	===
+
+81. W: - command provides more detailed information about who is currently logged into the system
+
+82. uptime: - 	command provides a quick summary of how long the system has been running, the number 	of 	users currently logged in, and the system load averages for the past 1, 5, and 15 minutes. The syntax is simply:
+
+	
+83.	users:
+	=====
+	  - it will display the how many users are active now.
+	  
+84. whereis :
+	======
+	- The whereis command is used in Unix-like operating systems to locate the binary, source, and 		manual page files for a command. This command is useful for quickly finding the paths to these files.
+	  
+
+85.  date: date command only used in SUDO, it will tel us current time and date. date command is most important to track the script.
+
+
+
+86. timedatectl : to know all the time zones.
+
+87. TOP : command will display the total memory usage.
+
+88. kill : kill command will kill the all the commands.
+			kill -l all the options will display
+			kill -9 41832 - process will killed.
+			
+
+90. ps: is the one who display the process in our system 
+			ps -a : current process
+			ps -e : all the process.
+			ps -f : all the process that are running.
+
+91. df : (disk free)
+		- disk usage.
+		- df -h - disk usage, human readble format.
+		
+92. du: Shows the disk usage of the specified directory. If no directory is specified, it defaults to the current directory.
+
+Class-07
+93. hostname: 
+		- everyserver has different hostname with private address.
+		hostname -i : only ip address.
+		
+94. ifconfig :
+	- to know the network interfaces and loopback addresses.
+	
+95. nettools:
+		- it will install the ipconfig, nettools are to be installed.
+
+96. whatis :
+		- to know the any command purpose.
+		
+97. service:
+		- it will useful the run service of applications.
+		- it iwll also, userful to status, stop, start the service.
+		
+98. last:
+		- will display the users logedin.
+		- last -F ec2-user
+
+		
+
+99. hostname: it will tell us host dns name.
+	hostname -i : will tell us private ip
+	
+100. if config : 
+	if config directly not available, we need to install seperately bynettools.
+
+
+
+
+
+101. last : will tell us all the users details
+	----
+	- last -R centos
+		it will tell us all the information about user.
+		
+102. ps :
+	- everytime we done in linux, there is one process will continue.
+	ps -ef : all the prorcss
+	ps -a : process will come
+	kill -l (list of tsks to be done during the kill)
+	
+103. TOP :
+	for the system stats checking.
+	- uptime command is also same like, but top will give full detail.
+
+104. ls home:
+	-	ls /home | wc -l = to listout all the users
+	-	useradd : to add new user
+	-	sudo cat /etc/shadow : all the shadows of info.
+
+108. zip: we can zip directories or individual files also can be zipped.
+			- zip -r devops.zip devops
+			- uzip - r devops.zip
+
+109. tar: command is used to compress the files.
+			- tar -cvf devops.tar devops
+			- tar -xvf devops.tar devops
+
+110. useradd:
+		- creating new users.
+		- users - total users list on the server.
+		- this command will work only Root User.
+		- cat /etc/shadow will dispaly the all the user and admins.
+		- su : switch user.
+		
+111. passwd:
+		- to change the password
+		- it will work with root user.
+		- the password will be saved /etc/shadow
+		
+		encription: the process of converting plaintest into cipher text is called as enycription.
+		decription: the process cipher text into the plain text.
+		
+112. chage:
+		- we can set the time limits.
+
+
+113. groups:
+		- group information will be stored in /etc/group
+		- sudo usermod -g dev ramu (add to grou)
+		- sudo lid -g dev (to know the dev group list)
+		- sudo usermod -aG dev ramu (Ramu is appending)
+
+114. id:
+		- to know the persion how many groups part of it.
+		
+115. sudoers: v.v. imp file.
+		- sudo cat /etc/sudoers
+		- sudo cat /etc/sudoers
+		- visudo also will be opened sudoers file.
+		- sudo userdel -r sai
+		
+116. ssh 
+		- secure shell.
+		- 
+117. sshd.config :
+		- /etc/ssh/ssd_Config:
+		- by default password authentication by default "YES", need to modify.
+		
+118. more :
+		more <filename>
+			- it will dispaly the page by page
+			- cat -n dailyclss.txt | more
+			- line by line - Enter
+			- page by page - space
+			- back page - b
+			- front page - f
+			
+	 less <file name>
+			- it will display the page by line
+			- control + d off window
+			- control + u backword off window
+			
+119. awk:
+			- awk is display the out put of the file.
+			- awk '{print}' table.txt
+			- awk '/sales/ {print}' tables.txt
+			- awk '{print $0}' table.txt
+			- awk '{print $1, $4}'
+			- awk '{print $NF} - to display last command
+			
+220. wget:
+		- used to download the files in linux.
+		
+221. cronetab:
+			- to automate the tasks by running the scripts.
+			- normally, DB backup, docker history clean unsued images, etc...
+			- daily routine tasks can run automatically.
+			- crontab having 5 starts, it can also be in 5 stars
+			- sudo yum install cronie -y
+			- crontab -l : list of crontabs.
+			- we need to create cron.allow file in /etc/cron.allow then we have to give access to ec2-user (as a user) to allow the cron tab.
+			
+222. Last : user last login time.
+
+223. who: who is logged in.
+
+224. su: switch user.
+
+225. sudo: execute the command as another user.
+
+226. printenv: show all the variables.
+
+227. du -sh * | sort -h - to check which folder is using size.
+
+228. ls --help | it will give all the option to help.
+
+229. Q -- it will comeout from the bash sh.
+
+230. man -k it will show complete user information.
+
+231. help and manual pages are basething, we regulary using it.
+
+232. apropos - to manual page research.
+
+234. manchmod : will give all the information.
+
+
+ bd295eec-b16c-4e26-bbf9-56fe905ba6be
+
+
+
+	
+	
+		
+Monitoring:
+-----------
+1. What is monitoring:
+the act of observing and collecting data overtime.
+
+2. Why do we need monitoring.
+to keep track of things and make adjustment and improvements.
+
+dnf install systat
+
+APM - Application Performance Monitoring.
+
+DynaTrace : Software platform, which will tel us the performance application and resources.
+
+Dynatrace will use some ML algarithums to inform us user difficulties.
+
+Dynatrace is all in one System, bcoz it will provide monitoring, security and analytics and automation.
+
+with dyntrac MTTR - mean time to reover also we can know.
+
+DynaTrace devis AI Engine will help us.
+
+with this we can know the valunarabilities application code level.
+
+
+
+
+AWK is working on structured way like CSV files.
+SED can be used for replacing the words.
+
+
+Shell Scripting is nothing but a multiple commands.
+----------------------------------------------------
+
+echo $SHELL : command give us the default shell.
+
+based on above command output we have to mention "bash or sh" on our shell script.
+
+#! this is informing to shell under which shell we are running the script.
+
+this is date and time
+
+echo -n "this is date and time:" : it will give date and time. 
+
+Note: in shell script we can use 3 types of variables.
+
+1. command line variables.
+2. user variables.
+3. command substition variables.
+
+
+
+echo $UID - root user uid always "0"
+
+vim test2.sh
+
+----------------------
+
+while using expr commands we can do mathametical problems.
+
+Using Structure commands:
+------------------------
+
+$0 - Script Name.
+
+$? - Exit Status
+
+$$ - Curent Shell
+
+$! - Previous Shell
+
+$USER - Current User
+
+$HOME - Home Directory
+
+$# - No of Arguments
+
+$@ - All Args, seperately passed $1, $2, $3 
+
+$* - All the args
+
+
+
+-------------------------------------------------------------------
+
+
+USE - Method to diagnosing and resolving troubles of Linux System.
+
+USE stands for Utilization, Saturation and Errors.
+
+1. 	dmesg - Kernel Buffer (Kernal Messages to identify)
+2. 	vmstat - Virtual memory
+		Vertual Memory checking, if we want 
+		
+3. 	pidstat is a Linux command used to monitor individual processes (PIDs) in real time.
+	It's part of the sysstat package (which also includes tools like iostat, mpstat, etc.).  
+
+4. 	mtr stands for My Traceroute — it’s a network diagnostic tool that combines the features of both ping and traceroute.
+
+5. 	MPSTAT  = "Multiprocessor Statistics"
+	%usr + %nice → User load
+	%sys + %irq + %soft → System overhead
+	%iowait → Disk/network bottlenecks
+	%steal → VM problem
+	%idle → Free CPU time
+	
+	Quick understanding:
+	High Value	Means...
+	%usr high	Your applications are CPU-intensive (good if expected).
+	%sys high	System/kernel work is heavy (could indicate overhead).
+	%iowait high	CPU is waiting on slow disk/network — bottleneck outside CPU.
+	%irq or %soft high	Lots of hardware/software interrupts — investigate device load.
+	%steal high	Bad! Other VMs are stealing CPU time — virtualization problem.
+	%idle high	Good (unless apps are stuck) — CPU has plenty of free capacity.
+
+6. IOSTAT:
+	iostat (Input/Output Statistics) is a command-line utility used primarily on Unix/Linux systems to monitor system input/output device loading by observing the time the devices are active relative to their average transfer rates. It helps in identifying performance issues with disks, storage, and CPU.
+	
+	Common Output Fields:
+	%user – CPU utilization at user level (applications).
+	%system – CPU utilization at system level (kernel).
+	%iowait – Time the CPU waits for I/O operations to complete.
+	%idle – Time the CPU is idle and not waiting for I/O.
+	Device – Name of the device (like sda, nvme0n1).
+	tps – Transfers per second (number of I/O requests per second).
+	kB_read/s – Kilobytes read per second.
+	kB_wrtn/s – Kilobytes written per second.
+	kB_read – Total kilobytes read.
+	kB_wrtn – Total kilobytes written.
+	
+7. ip -r & ifconfig : To know the ip address of machine
+
+8. SS - sesson sockets are open it will show us.
+
+
+	   
+1. The uptime command shows how many users are currently logged into the system, how much time has passed since the last reboot, and the system's load average over the last 1, 5, and 15 minutes.
+
+2. traceroute helps us understand how a request travels across the network, showing each hop along the path to the destination and how long each one takes to respond."
+
+3. ping: Checks connectivity to a host by sending ICMP echo requests and measuring the round-trip time. It helps verify if a system is reachable and how fast it responds.
+
+
+4. mtr (My Traceroute) Combines ping and traceroute, providing a real-time, continuous view of the path and latency to a host, helping detect packet loss and network instability.
+
+5. vmstat: Reports memory, swap, CPU, I/O, and process statistics. Useful for understanding system performance and identifying bottlenecks.
+
+6. htop : An interactive process viewer that shows real-time CPU, memory, and process usage. More user-friendly and powerful than top.
+
+7. lsof: Lists open files and the processes using them. Useful for finding which files, sockets, or ports are in use and by which processes.
+
+8. dmesg: Displays kernel ring buffer messages, including boot logs and hardware-related events. Helpful for debugging hardware or driver issues.
+
+
+9. iotop: Displays real-time disk I/O usage by processes. Useful for identifying processes causing high disk activity.
+
+10. netstat: Displays active network connections, routing tables, interface statistics, and listening ports. Useful for network troubleshooting and monitoring.
+
+11. ss: A faster and more modern replacement for netstat, used to show detailed socket statistics, including TCP/UDP connections and listening ports.
+
+12. iftop: Provides real-time bandwidth usage by host pairs over network interfaces. Helps identify which connections are using the most bandwidth.
+
+13. nmap: Scans networks to discover hosts, open ports, and services. Useful for security auditing and network mapping.
+
+14. dig: Performs DNS lookups and provides detailed DNS query responses. Useful for troubleshooting DNS issues.
+
+15. whois: Retrieves registration information about domains or IP addresses from public databases. Useful for domain ownership or IP block info.
+
+16. tcpdump: Captures and analyzes network packets in real-time. Vital for deep network traffic troubleshooting and security analysis.
+
+17. strace: Traces system calls and signals made by a process. Helps debug program execution and identify where it might be failing.
+
+18. journalctl: Views and queries systemd logs, providing detailed logs from services and the kernel. Essential for modern Linux system troubleshooting.
+
+19. free: Shows current memory and swap usage. Useful for quickly assessing memory availability and usage.
+
+20. sar: Collects, reports, and saves system activity information (CPU, memory, I/O). Useful for historical performance analysis.
+
+21. pidstat: Reports statistics for individual processes, including CPU, memory, and I/O usage. Great for pinpointing resource-heavy processes.
+
+22. tcpdump is a command-line network packet analyzer used for capturing and inspecting traffic on a network interface.
+	uses of tcpdump: 
+		1. TCPDUmp is network traffic anylasis tool.
+		2. Real-time Network Monitoring.
+		3. Filter Traffic for specific analysis
+		4. Security Investigation and forensics.
+		5. Pinpoint traffic issues.
+
+23. Route -n : ip routing table.
+
+23. Note: SWAP Memory is non Zero Value, we run out of memory.
+
+us	sy 	id	wa 	st 
+1	1	98	0	0	
+
+
+
+Problem:
+------
+the latency of my application has increased!
+
+Solution:
+---------
+* The problem was likely caused by the disks.
+
+Note:
+Our command revealed that we have hgih system time (!45%). that means that our problem colud have been in:
+dis 
+- (iostat -x 1)
+- swaps (vmstat 1)
+- network(sat -n DEV 1)
+- syscalls(strace)
+
+--------------------
+
+2. The Application is taking forever:
+----------------------
+A start with vmstat 1
+
+- check the process
+- the all coloums, which may be exceeded.
+
+B. mpstat :
+	found that users and system is using lot of time.
+
+C. pidstat 1
+	we have seen process for our application is suing high amount of CPU.
+	So, what might me causing for this, we first narrow down/
+
+d. iostat x 1 checked to how disk process is running normally.
+
+d. sar -n DEV1
+	network also good fine.
+	
+e. strace -tp "pgred lab003' 2>&1 head -100
+
+4
+
+
+.bashrc - we are using for setting up enviornmental variables.
+
+set - will display all variables in all shells
+compigen - also will display all variables in all shells.
+
+
+
+shift - it will shift one argument.
+	eg : if i give 1, 2, 3, 4, or 1 - 2 it ill shift - or number.
+	
+test: foundation of all if statements.
+
+	we can test anyting, like files, strings ..etc. it is used to conditional statements.
+	
+	[ ] brackets also considered as test eighter can write.
+	
+	
+
+
+
+
+
+
+{
+
+	Linux Trouble Shooting
+	1. Unable to SSH remote Linux - Server:
+	   1. Checking the sshd. (systemctl status sshd)
+	   2. ufw deny 22
+	   3. check sudo vi /etc/ssh/sshd_config >> change password authentication=no. Root login no.
+	
+	2. webserver down:
+	-----------------
+	   500 errors> 
+	   this issues may configuration, port issues, 
+	   1. check the systemctl status appache2
+	   2. curl check web page.
+	   3. sudo  vi /etc/appache2/sites-available
+	   4. 
+	   
+	3. CPU High USAGE.
+		check the process.
+		
+		
+---------------------------------------------------------------------------
+TCP Dump Course:
+-----------------
+ 
+1. Uses for Reatime-network Monitoring.
+2. Filter Traffic for specific analysis.
+3. Security Investigation and frensics.
+4. Pinpoint traffic Issues. [ we can able to monitor ack/sync method ]
+
+
+------------------------------------
+===========================
+        VIM CHEATSHEET
+===========================
+
+▶ MODES:
+  i            – Insert mode
+  Esc          – Exit to Normal mode
+
+▶ NAVIGATION:
+  gg           – Go to first line
+  Shift+G      – Go to last line	
+  :100         – Go to line 100
+  :1           – Go to line 1
+  :set nu      – Show line numbers
+  :set nonu    – Hide line numbers
+
+▶ INSERTING LINES:
+  o            – New line BELOW cursor
+  O            – New line ABOVE cursor
+  I            – Go to start of line, insert mode
+  A            – Go to end of line, insert mode
+
+▶ EDITING:
+  x            – Delete character under cursor
+  dd           – Delete current line
+  3dd          – Delete 3 lines
+  u            – Undo
+  Ctrl + r     – Redo
+  p            – Paste yanked/deleted text
+  :e!          – Revert file (discard all changes)
+
+▶ VISUAL & COPY/DELETE:
+  v            – Start visual (character-wise) mode
+  V            – Start visual (line-wise) mode
+  y            – Yank (copy) selection
+  d            – Delete selection
+  y then p     – Copy-paste lines
+  V then y     – Copy current line
+
+▶ SYNTAX HIGHLIGHTING:
+  :syntax on   – Enable syntax colors
+  :syntax off  – Disable syntax colors
+
+▶ MULTI-FILE & DIFF:
+  vim -o file1 file2      – Open files side-by-side (horizontal split)
+  vim -O file1 file2      – Open files top-to-bottom (vertical split)
+  vim -d file1 file2      – Open diff view between two files
+  Ctrl + w + w            – Switch between split windows
+
+===========================
+
+
+Find:
+-----
+
+1. How to search a file based on their size ?
+find . -type f -size +20M
+2. How to find only file or directory in a given path?
+find . -type f or -d 
+3. How to search a file base don it's name?
+4. How to ignore upper & lower case in file name while searching?
+5. How to Search files for a given user only?
+find . -type f -user 
+6. How to search a file based on the inode no. ?
+7. How to search a file based on no. of links?
+8. How to search a file based on their permissions?
+9. How to search all the files which start with letter a?
+find . -type f -iname "A*"
+10. How to search all the files which are created after last.txt file?
+11. How to search empty files all the given directory.
+find . -type f -empty
+12. How to search all the empty files and delete them?
+find . -type f -empty -delete
+13. How to search the file size between 1 - 50 MB
+
+
+
+
+ rpm -qa | grep openssh : to find out the installed ssh files.
+
+
+
+curl -sfL https://get.rke2.io | sudo sh -
+sudo systemctl enable rke2-server.service
+sudo systemctl start rke2-server.service
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
